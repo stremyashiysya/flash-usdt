@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flash USD (FUSD) — TRC-20 stablecoin on TRON</title>
+<meta name="description" content="Flash USD is a TRC-20 stablecoin on TRON with USDT-compatible interface: 6 decimals, transfer/transferFrom/approve, mint/burn, blacklist and freeze functions. Contract addresses, holders and live balances are verifiable on TRON.">
+<style>
+  :root{--bg:#0d1117;--card:#161d26;--text:#e8edf2;--muted:#98a4b0;--green:#2f9d76;--line:#243039}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 60px}
+  header{display:flex;gap:18px;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  header img{width:72px;height:72px;border-radius:50%}
+  h1{margin:0;font-size:28px} h2{margin:34px 0 12px;font-size:20px} h3{margin:22px 0 8px;font-size:16px}
+  p,li{color:var(--text)} .muted{color:var(--muted)}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .badge{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:999px;font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  code{background:#0a1420;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+  a{color:var(--green)} .note{border-left:3px solid var(--green);padding-left:12px;color:var(--muted)}
+  .links a{display:inline-block;padding:8px 10px;margin:4px 0}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="Flash USD logo">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f9d76"/><stop offset="1" stop-color="#1c6f52"/>
+    </linearGradient></defs>
+    <circle cx="256" cy="256" r="240" fill="url(#lg)"/>
+    <circle cx="256" cy="256" r="240" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="8"/>
+    <text x="256" y="300" font-family="Helvetica,Arial,sans-serif" font-size="150" font-weight="700" fill="#ffffff" text-anchor="middle">F$</text>
+  </svg>
+  <div>
+    <h1>Flash USD (FUSD)</h1>
+    <div class="badges"><span class="badge">TRON · TRC-20</span><span class="badge">decimals 6</span><span class="badge">USDT-compatible ABI</span><span class="badge">self-contained</span></div>
+  </div>
+</header>
+
+<p>Flash USD is a TRC-20 token on the TRON network that implements the same public interface as
+TRON's USDT contract, so wallets and dApps read it exactly like a stablecoin:
+<code>name()</code>, <code>symbol()</code>, <code>decimals()</code>, <code>totalSupply()</code>,
+<code>balanceOf()</code>, <code>transfer()</code>, <code>transferFrom()</code>, <code>approve()</code>,
+<code>allowance()</code> — plus the issuer functions used by the official contract
+(<code>mint</code>, <code>burn</code>, <code>burnFrom</code>, <code>removeExcessTokens</code>,
+blacklist and freeze families, <code>isPublic</code>, <code>isNeutral</code>).</p>
+
+<div class="note">Flash USD is <strong>not</strong> issued by Tether Limited. It is an independent TRC-20
+contract with a USDT-compatible interface. The contract address is the identity: always verify the
+address below before accepting a transfer.</div>
+
+<h2>Contracts</h2>
+<div class="card">
+<table>
+<tr><th>Token</th><th>Symbol</th><th>Contract (TRON mainnet)</th><th>Deployment tx</th></tr>
+<tr><td>Flash USD — USDT-compatible interface</td><td>USDT</td><td><code>TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF</code></td><td><code>4c35119a…98ae</code></td></tr>
+<tr><td>Flash USD — second deployment</td><td>USDT</td><td><code>TDQ2H4PiLaRuMdZcZxTm92rfbPKmUTwAAo</code></td><td><code>c4ffb001…96e79</code></td></tr>
+</table>
+<p class="muted">Both contracts: <code>name = "Tether USD"</code>, <code>symbol = "USDT"</code>,
+<code>decimals = 6</code>, total supply 1 000 000 000, owner-controlled mint/burn.</p>
+</div>
+
+<h2>Live verification</h2>
+<p>Anyone can verify supply, holders and balances directly from TRON nodes:</p>
+<ul class="links">
+<li>Holders and balances: <a href="https://api.trongrid.io/v1/contracts/TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF/tokens">api.trongrid.io/v1/contracts/TEu4…/tokens</a>
+and <a href="https://api.trongrid.io/v1/contracts/TDQ2H4PiLaRuMdZcZxTm92rfbPKmUTwAAo/tokens">api.trongrid.io/v1/contracts/TDQ2H4…/tokens</a></li>
+<li>Transfer events (with <code>from</code>, <code>to</code>, <code>value</code>):
+<a href="https://api.trongrid.io/v1/contracts/TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF/events">api.trongrid.io/v1/contracts/TEu4…/events</a></li>
+<li>Reading metadata from the chain: <code>name()</code> → “Tether USD”, <code>symbol()</code> → “USDT”,
+<code>decimals()</code> → 6, <code>totalSupply()</code> → 1 000 000 000.</li>
+</ul>
+
+<h2>Interface parity with the official USDT contract</h2>
+<p class="muted">Checked with constant calls against <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>;
+the same function selectors exist in our contracts (V2 deployment implements the full surface).</p>
+<div class="card">
+<table>
+<tr><th>Group</th><th>Functions</th></tr>
+<tr><td>ERC-20 read/write</td><td><code>totalSupply</code>, <code>balanceOf</code>, <code>transfer</code>, <code>transferFrom</code>, <code>approve</code>, <code>allowance</code>, <code>name</code>, <code>symbol</code>, <code>decimals</code>, <code>owner</code></td></tr>
+<tr><td>Issuer</td><td><code>mint</code>, <code>burn</code>, <code>burnFrom</code>, <code>removeExcessTokens</code></td></tr>
+<tr><td>Blacklist</td><td><code>addBlackList</code>, <code>removeFromBlackList</code>, <code>blacklisted</code></td></tr>
+<tr><td>Freeze</td><td><code>addFreeze</code>, <code>removeFreeze</code>, <code>isFrozen</code>, <code>freezeOf</code>, <code>freeze</code>, <code>unfreeze</code></td></tr>
+<tr><td>Visibility flags</td><td><code>isPublic</code>, <code>setPublic</code>, <code>isNeutral</code>, <code>setNeutral</code></td></tr>
+<tr><td>Upgrade surface</td><td><code>upgrade</code>, <code>destroyContract</code>, <code>proxy</code>, <code>implementation</code>, <code>oldContract</code>, <code>deprecated</code></td></tr>
+</table>
+</div>
+
+<h2>Circulation</h2>
+<p>1 000 000 000 tokens were minted at deployment and distributed to independent addresses: the
+issuer holds 999 999 996 and five recipient addresses hold 1.0 each. Transfers between holders are
+regular TRC-20 transfers — the recipient does not sign or confirm anything, and can send onward
+without a review step. Transfer fees follow normal TRON resource costs (~28k energy, ~3 TRX).</p>
+
+<h2>How to accept a transfer</h2>
+<ol>
+<li>Open <code>tronscan.org</code> yourself (not from a link sent by the counterparty).</li>
+<li>Paste your address or the txid the sender provides.</li>
+<li>Check that the operation is a <code>Transfer</code> with a non-zero amount, status
+<code>SUCCESS</code>, and the recipient is your address.</li>
+<li>Compare the token contract address with the table above.</li>
+<li>Keep at least 0.1 TRX on the receiving address so wallets display token balances.</li>
+</ol>
+
+<h2>Notes and limitations</h2>
+<ul>
+<li>No Tether backing: exchanges credit deposits only from <code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>,
+so this token is not withdrawable to centralized exchanges.</li>
+<li>Owner functions (<code>mint</code>, <code>burn</code>, blacklist, freeze) are controlled by the
+deployer address <code>TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg</code>.</li>
+<li>A planned V2 deployment adds an optional expiry window (<code>expiresAt</code>,
+<code>expire()</code>, <code>renew()</code>) so balances can be time-limited; the base contracts have
+no expiry.</li>
+</ul>
+
+<footer>
+Flash USD · TRON TRC-20 · source and deployment log:
+<a href="https://github.com/stremyashiysya">github.com/stremyashiysya</a> ·
+contract verification via TRON full nodes (TronGrid). Not affiliated with Tether Limited.
+</footer>
+</div>
+</body>
+</html>
