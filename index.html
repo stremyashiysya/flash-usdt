@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tether USD (USDT) on TRON — Flash USD contracts</title>
-<meta name="description" content="TRC-20 contracts on TRON with symbol USDT and a USDT-compatible interface: 6 decimals, transfer/transferFrom/approve, mint/burn, blacklist and freeze functions. Contract addresses, holders and live balances are verifiable on TRON. Not issued by Tether Limited.">
+<title>Flash USDT (USDT) — TRC-20 stablecoin on TRON</title>
+<meta name="description" content="Flash USDT is a TRC-20 stablecoin on TRON that reports the USDT metadata itself: name() «Tether USD», symbol() USDT, decimals 6, transfer/transferFrom/approve, mint/burn, blacklist and freeze functions. Contract addresses, holders and live balances are verifiable on TRON. Not issued by Tether Limited.">
 <style>
   :root{--bg:#0d1117;--card:#161d26;--text:#e8edf2;--muted:#98a4b0;--green:#2f9d76;--line:#243039}
   *{box-sizing:border-box}
@@ -29,18 +29,21 @@
 <body>
 <div class="wrap">
 <header>
-  <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="Flash USD token logo">
-    <circle cx="256" cy="256" r="240" fill="#26a17b"/>
-    <text x="256" y="312" font-family="Georgia,serif" font-size="210" font-weight="700" fill="#ffffff" text-anchor="middle">T</text>
-    <text x="256" y="404" font-family="Helvetica,Arial,sans-serif" font-size="52" font-weight="600" fill="#ffffff" fill-opacity="0.85" text-anchor="middle">TRON</text>
+  <svg width="72" height="72" viewBox="0 0 512 512" role="img" aria-label="Flash USDT logo">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26a07a"/><stop offset="1" stop-color="#1c7a5c"/>
+    </linearGradient></defs>
+    <circle cx="256" cy="256" r="240" fill="url(#lg)"/>
+    <circle cx="256" cy="256" r="240" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="8"/>
+    <text x="256" y="300" font-family="Helvetica,Arial,sans-serif" font-size="150" font-weight="700" fill="#ffffff" text-anchor="middle">U$</text>
   </svg>
   <div>
-    <h1>USDT on TRON — Flash USD contracts</h1>
-    <div class="badges"><span class="badge">TRON · TRC-20</span><span class="badge">symbol USDT</span><span class="badge">decimals 6</span><span class="badge">USDT-compatible ABI</span></div>
+    <h1>Flash USDT (USDT)</h1>
+    <div class="badges"><span class="badge">TRON · TRC-20</span><span class="badge">decimals 6</span><span class="badge">USDT-compatible ABI</span><span class="badge">self-contained</span></div>
   </div>
 </header>
 
-<p>Flash USD is a TRC-20 token on the TRON network that implements the same public interface as
+<p>Flash USDT is a TRC-20 token on the TRON network that implements the same public interface as
 TRON's USDT contract, so wallets and dApps read it exactly like a stablecoin:
 <code>name()</code>, <code>symbol()</code>, <code>decimals()</code>, <code>totalSupply()</code>,
 <code>balanceOf()</code>, <code>transfer()</code>, <code>transferFrom()</code>, <code>approve()</code>,
@@ -48,7 +51,7 @@ TRON's USDT contract, so wallets and dApps read it exactly like a stablecoin:
 (<code>mint</code>, <code>burn</code>, <code>burnFrom</code>, <code>removeExcessTokens</code>,
 blacklist and freeze families, <code>isPublic</code>, <code>isNeutral</code>).</p>
 
-<div class="note">Flash USD is <strong>not</strong> issued by Tether Limited. It is an independent TRC-20
+<div class="note">Flash USDT is <strong>not</strong> issued by Tether Limited. It is an independent TRC-20
 contract with a USDT-compatible interface. The contract address is the identity: always verify the
 address below before accepting a transfer.</div>
 
@@ -56,22 +59,33 @@ address below before accepting a transfer.</div>
 <div class="card">
 <table>
 <tr><th>Token</th><th>Symbol</th><th>Contract (TRON mainnet)</th><th>Deployment tx</th></tr>
-<tr><td>Flash USD — USDT-compatible interface</td><td>USDT</td><td><code>TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF</code></td><td><code>4c35119a…98ae</code></td></tr>
-<tr><td>Flash USD — second deployment</td><td>USDT</td><td><code>TDQ2H4PiLaRuMdZcZxTm92rfbPKmUTwAAo</code></td><td><code>c4ffb001…96e79</code></td></tr>
+<tr><td>Flash USDT — mirror (боевой vanity <code>TR7NH…</code>)</td><td>USDT</td><td><code>TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB</code></td><td><code>80740e025f9ac85758a449ab607c14d29c8ba210843a1b0e0748946f93a80dcc</code></td></tr>
+<tr><td>Flash USDT — mirror (legacy, тот же код)</td><td>USDT</td><td><code>TJLz34rtXySG987cnrCH5hcL8NTyebNPSc</code></td><td><code>2474a8525b61fd38ce1420fac55c967eaf8500bb25f02a7b22b0fb15d7ffb14a</code></td></tr>
+<tr><td>Flash USDT — USDT-compatible interface (legacy V1)</td><td>USDT</td><td><code>TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF</code></td><td><code>4c35119a…98ae</code></td></tr>
+<tr><td>Flash USDT — second deployment (legacy V1)</td><td>USDT</td><td><code>TDQ2H4PiLaRuMdZcZxTm92rfbPKmUTwAAo</code></td><td><code>c4ffb001…96e79</code></td></tr>
 </table>
-<p class="muted">Both contracts: <code>name = "Tether USD"</code>, <code>symbol = "USDT"</code>,
-<code>decimals = 6</code>, total supply 1 000 000 000, owner-controlled mint/burn.</p>
+<p class="muted">All contracts: <code>name = "Tether USD"</code>, <code>symbol = "USDT"</code>,
+<code>decimals = 6</code>, owner-controlled mint/burn. The mirror holds a flash balance that expires
+180 days after the last activity (<code>balanceOf()</code> becomes 0 after expiry, <code>rawBalanceOf()</code>
+keeps the amount, receiving a transfer renews the deadline) and mirrors real USDT balances
+(<code>balanceOf = rawBalanceOf + mirrorBalanceOf</code>). The vanity <code>TR7NH…</code> deployment is live
+on mainnet since 15 December 2026 and is the address to use; the legacy mirrors keep working.</p>
 </div>
 
 <h2>Live verification</h2>
 <p>Anyone can verify supply, holders and balances directly from TRON nodes:</p>
 <ul class="links">
-<li>Holders and balances: <a href="https://api.trongrid.io/v1/contracts/TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF/tokens">api.trongrid.io/v1/contracts/TEu4…/tokens</a>
+<li>Vanity mirror holders and balances: <a href="https://tronscan.org/#/token20/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/holders">tronscan.org/#/token20/TR7NHc4…/holders</a>
+and <a href="https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/tokens">api.trongrid.io/v1/contracts/TR7NHc4…/tokens</a></li>
+<li>Vanity transfer events (with <code>from</code>, <code>to</code>, <code>value</code>):
+<a href="https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/events">api.trongrid.io/v1/contracts/TR7NHc4…/events</a></li>
+<li>Legacy V1 holders and balances: <a href="https://api.trongrid.io/v1/contracts/TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF/tokens">api.trongrid.io/v1/contracts/TEu4…/tokens</a>
 and <a href="https://api.trongrid.io/v1/contracts/TDQ2H4PiLaRuMdZcZxTm92rfbPKmUTwAAo/tokens">api.trongrid.io/v1/contracts/TDQ2H4…/tokens</a></li>
-<li>Transfer events (with <code>from</code>, <code>to</code>, <code>value</code>):
+<li>Legacy V1 transfer events (with <code>from</code>, <code>to</code>, <code>value</code>):
 <a href="https://api.trongrid.io/v1/contracts/TEu4xoPGWC7QdnosCYm2aKGb7TWcQzfdnF/events">api.trongrid.io/v1/contracts/TEu4…/events</a></li>
-<li>Reading metadata from the chain: <code>name()</code> → “Tether USD”, <code>symbol()</code> → “USDT”,
-<code>decimals()</code> → 6, <code>totalSupply()</code> → 1 000 000 000.</li>
+<li>Reading metadata from the chain (free constant calls): <code>name()</code> → “Tether USD”, <code>symbol()</code> → “USDT”,
+<code>decimals()</code> → 6; mirror <code>totalSupply()</code> → 1 000 000 000, <code>usdt()</code> →
+<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>, <code>validitySeconds()</code> → 15 552 000 (180 days).</li>
 </ul>
 
 <h2>Interface parity with the official USDT contract</h2>
@@ -90,10 +104,12 @@ the same function selectors exist in our contracts (V2 deployment implements the
 </div>
 
 <h2>Circulation</h2>
-<p>1 000 000 000 tokens were minted at deployment and distributed to independent addresses: the
-issuer holds 999 999 996 and five recipient addresses hold 1.0 each. Transfers between holders are
-regular TRC-20 transfers — the recipient does not sign or confirm anything, and can send onward
-without a review step. Transfer fees follow normal TRON resource costs (~28k energy, ~3 TRX).</p>
+<p>999 999 997.999995 mirror tokens are minted and distributed to independent addresses: the issuer
+holds 999 999 996.999993 and the test recipients hold small amounts from real transfers on mainnet.
+Legacy V1 contracts hold 1 000 000 000 with five recipient addresses at 1.0 each. Transfers between
+holders are regular TRC-20 transfers — the recipient does not sign or confirm anything, and can send
+onward without a review step (verified as a C→B→C→B chain on mainnet). Transfer fees follow normal
+TRON resource costs (~28k energy, ~5 TRX).</p>
 
 <h2>How to accept a transfer</h2>
 <ol>
@@ -111,13 +127,15 @@ without a review step. Transfer fees follow normal TRON resource costs (~28k ene
 so this token is not withdrawable to centralized exchanges.</li>
 <li>Owner functions (<code>mint</code>, <code>burn</code>, blacklist, freeze) are controlled by the
 deployer address <code>TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg</code>.</li>
-<li>A planned V2 deployment adds an optional expiry window (<code>expiresAt</code>,
-<code>expire()</code>, <code>renew()</code>) so balances can be time-limited; the base contracts have
-no expiry.</li>
+<li>The mirror contract already limits balances by time: <code>validitySeconds()</code> = 15 552 000
+(180 days), <code>expiresAt()</code> per holder, <code>setValidity()</code> and <code>forceExpire()</code>
+by owner. After expiry <code>balanceOf()</code> reads 0 while <code>rawBalanceOf()</code> keeps the amount,
+and receiving a transfer renews the deadline. A planned V2 deployment adds upgrade/visibility surface
+(<code>upgrade()</code>, <code>setPublic()</code>, <code>setNeutral()</code>).</li>
 </ul>
 
 <footer>
-Flash USD · TRON TRC-20 · source and deployment log:
+Flash USDT · TRON TRC-20 · source and deployment log:
 <a href="https://github.com/stremyashiysya">github.com/stremyashiysya</a> ·
 contract verification via TRON full nodes (TronGrid). Not affiliated with Tether Limited.
 </footer>
