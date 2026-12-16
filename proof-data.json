@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-12-16T11:22:33Z",
+  "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
+  "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
+  "name": "Tether USD",
+  "symbol": "USDT",
+  "decimals": 6,
+  "total_supply": 1000000000.0,
+  "validity_seconds": 15552000,
+  "usdt_contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+  "usdt_name": "Tether USD",
+  "usdt_decimals": 6,
+  "pair": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
+  "factory": "TKWJdrQkqHisa1X8HUdHEfREvTzw4pMAaY",
+  "router": "TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq",
+  "reserves": null,
+  "price_usd": null,
+  "lp_issuer": null,
+  "holders": [
+    {
+      "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
+      "balance": 999999991.999997
+    },
+    {
+      "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
+      "balance": 8.000003
+    }
+  ],
+  "circulating": 8.000003,
+  "fees": {
+    "energy_per_transfer": 18778,
+    "official_usdt_energy": 64285,
+    "trx_when_paid": 2.2199,
+    "trx_when_rented": 1.26,
+    "measured_tx": "9d898c2b47f4af1eea2757e9a082ded468fad8408debd6557d55b63173fad0ca",
+    "amount_limits": "none"
+  },
+  "registries": {
+    "tron_tvc_list_pr": "https://github.com/tronscan/tron-tvc-list/pull/576",
+    "trustwallet_assets_pr": "https://github.com/TrustWallet/assets/pull/39161"
+  },
+  "endpoints": {
+    "holders": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/tokens",
+    "events": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/events",
+    "explorer": "https://tronscan.org/#/token20/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB"
+  }
+}
