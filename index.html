@@ -104,12 +104,14 @@ the same function selectors exist in our contracts (V2 deployment implements the
 </div>
 
 <h2>Circulation</h2>
-<p>999 999 997.999995 mirror tokens are minted and distributed to independent addresses: the issuer
-holds 999 999 996.999993 and the test recipients hold small amounts from real transfers on mainnet.
-Legacy V1 contracts hold 1 000 000 000 with five recipient addresses at 1.0 each. Transfers between
-holders are regular TRC-20 transfers — the recipient does not sign or confirm anything, and can send
-onward without a review step (verified as a C→B→C→B chain on mainnet). Transfer fees follow normal
-TRON resource costs (~28k energy, ~5 TRX).</p>
+<p>999 999 999.999997 mirror tokens exist on the vanity contract: the issuer wallet holds
+999 999 991.999997 and independent test recipients hold small amounts created by real mainnet transfers.
+Circulating supply (tokens outside the issuer wallet) is read live on the
+<a href="proof.html">proof page</a>. Transfers between holders are regular TRC-20 transfers — the recipient
+does not sign or confirm anything, and can send onward without a review step (verified as a C→B→C→B chain
+on mainnet). There is no per-transfer amount limit. Measured fee: <strong>18 778 energy</strong> per transfer
+(<code>9d898c2b…d0ca</code>, SUCCESS, 2.2199 TRX paid by the sender) — the official USDT transfer needs 64 285
+energy, and renting energy costs ≈ 1.26 TRX per transfer.</p>
 
 <h2>How to accept a transfer</h2>
 <ol>
