@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T10:13:44Z",
+  "generated_utc": "2026-12-17T10:46:06Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -26,7 +26,7 @@
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
-      "balance": 999999569.732746,
+      "balance": 999998374.732746,
       "is_pool": false
     },
     {
@@ -35,12 +35,52 @@
       "is_pool": true
     },
     {
+      "address": "TX2XPVEy4CwKwDHiSv6Ea3zZRfUNkpHhC6",
+      "balance": 295.0,
+      "is_pool": false
+    },
+    {
       "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
-      "balance": 8.000003,
+      "balance": 208.000003,
+      "is_pool": false
+    },
+    {
+      "address": "TVYMQaGD3zbbNSMLfJqNAg2ZugbtAoFnMW",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TQt6DzQWev4xjZZh4VtiwFmr2fy2tAn2NE",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TPFcwpNtNpL14Xf8u6c5x6DA1At2xf1Hcp",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TGKg9Q3tj4tH9bpxfxcH3cji139bE3ZJhZ",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TGA6DpF2P1rqCrSFeHTPa2rqBVuywdXYpz",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TFBmLM1MTh6xEaz2htuP6WGEKTNzFaQayP",
+      "balance": 100.0,
+      "is_pool": false
+    },
+    {
+      "address": "TCYfbNfSJLK7vExpU8YAspRakxegbWeyJM",
+      "balance": 100.0,
       "is_pool": false
     }
   ],
-  "circulating": 8.000003,
+  "circulating": 1203.000003,
   "fees": {
     "energy_per_transfer": 18778,
     "official_usdt_energy": 64285,
