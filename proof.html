@@ -50,6 +50,7 @@
     <tr><td>Price quoted by the pair</td><td id="price_pair">—</td></tr>
     <tr><td>Price with <code>includeReal = 0</code></td><td id="price_off">—</td></tr>
     <tr><td>LP tokens held by issuer</td><td id="lp">—</td></tr>
+    <tr><td>LP total supply (issuer owns ~100% of the pool)</td><td id="lptotal">—</td></tr>
     <tr><td>addLiquidity tx</td><td><code id="liqtx">3bcf6f6525396b5487211e7a1270c8da780d012a191e69e0aa0a5548822807d3 (SUCCESS, fee 194.25 TRX)</code></td></tr>
   </table>
 </div>
@@ -131,6 +132,7 @@ async function load(){
   set("price_pair", d.price_usd===undefined||d.price_usd===null?null:Number(d.price_usd).toFixed(4)+" USD");
   set("price_off", d.price_if_include_real_off===undefined||d.price_if_include_real_off===null?null:Number(d.price_if_include_real_off).toFixed(4)+" USD");
   set("lp", d.lp_issuer===null||d.lp_issuer===undefined?null:Number(d.lp_issuer).toLocaleString("en-US",{maximumFractionDigits:6}));
+  set("lptotal", d.lp_total===null||d.lp_total===undefined?null:Number(d.lp_total).toLocaleString("en-US",{maximumFractionDigits:6}));
   set("name", d.name); set("symbol", d.symbol); set("decimals", d.decimals);
   set("supply", d.total_supply===null?null:Number(d.total_supply).toLocaleString("en-US"));
   set("usdt", d.usdt_contract+" ("+d.usdt_name+", decimals "+d.usdt_decimals+")");
