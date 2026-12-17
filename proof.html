@@ -33,16 +33,24 @@
 <h2>Price (pair)</h2>
 <div class="card">
   <div class="big" id="price">—</div>
-  <p class="muted">Price is derived from the SunSwap V2 pair reserves <code>reserve(real USDT) / reserve(mirror)</code>.
-  A symmetric deposit makes it exactly 1 USDT per token; transfers between wallets do not touch reserves, so
-  moving large amounts never changes the price. Only swaps inside the pair move it.</p>
+  <p class="muted">Pair: mirror ↔ real USDT on SunSwap V2, symmetric deposit 591 / 591. Transfers between wallets
+  never touch reserves, so moving large amounts does not change the price — only swaps inside the pair do.</p>
+  <div class="note">This contract adds real USDT balances into <code>balanceOf()</code> (<code>includeReal = 1</code>).
+  Because the pair itself holds real USDT, <code>balanceOf(pair)</code> reports mirror reserve <em>inflated</em> by the
+  USDT sitting in the pair: raw mirror deposit 591 is reported as 1182, so the pair quotes <strong>0.5 USD</strong>
+  per mirror token instead of 1. With <code>includeReal = 0</code> the same reserves quote exactly 1.0000 USD/token.
+  Fiat shown in wallets can instead inherit Tether's price via the CoinMarketCap contract-address request, which is
+  independent of this ratio.</div>
   <table>
     <tr><th>Item</th><th>Value</th></tr>
     <tr><td>Pair (SunSwap V2 factory <code>getPair</code>)</td><td><code id="pair">—</code></td></tr>
-    <tr><td>Reserve real USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>)</td><td id="res0">—</td></tr>
-    <tr><td>Reserve mirror (<code>TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB</code>)</td><td id="res1">—</td></tr>
+    <tr><td>Reserve real USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>)</td><td id="res_usdt">—</td></tr>
+    <tr><td>Mirror reserve as reported by <code>balanceOf(pair)</code></td><td id="res_mirror_reported">—</td></tr>
+    <tr><td>Mirror raw deposit (<code>rawBalanceOf(pair)</code>)</td><td id="res_mirror_raw">—</td></tr>
+    <tr><td>Price quoted by the pair</td><td id="price_pair">—</td></tr>
+    <tr><td>Price with <code>includeReal = 0</code></td><td id="price_off">—</td></tr>
     <tr><td>LP tokens held by issuer</td><td id="lp">—</td></tr>
-    <tr><td>Pool deposit / addLiquidity tx</td><td><code id="liqtx">pending — runs when real USDT is funded</code></td></tr>
+    <tr><td>addLiquidity tx</td><td><code id="liqtx">3bcf6f6525396b5487211e7a1270c8da780d012a191e69e0aa0a5548822807d3 (SUCCESS, fee 194.25 TRX)</code></td></tr>
   </table>
 </div>
 
@@ -114,10 +122,14 @@ async function load(){
   if(!d){document.getElementById("status").textContent="snapshot недоступен — обновите страницу"; return;}
   document.getElementById("status").textContent="Снимок снят "+d.generated_utc+" через TRON full node.";
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=(v===null||v===undefined||v==="")?"—":v;};
-  set("price", d.price_usd===null||d.price_usd===undefined ? "пара ещё не создана" : Number(d.price_usd).toFixed(4)+" USD за токен");
+  set("price", d.price_usd===null||d.price_usd===undefined ? "пара ещё не создана" : Number(d.price_usd).toFixed(4)+" USD за токен (котировка пары)");
   set("pair", d.pair === ZERO ? "pair not created yet" : d.pair);
-  set("res0", d.reserves?Number(d.reserves.reserve0).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT":null);
-  set("res1", d.reserves?Number(d.reserves.reserve1).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT":null);
+  const rv=d.reserves||{};
+  set("res_usdt", rv.reserve1_real_usdt===undefined?null:Number(rv.reserve1_real_usdt).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT");
+  set("res_mirror_reported", rv.reserve0_mirror_reported===undefined?null:Number(rv.reserve0_mirror_reported).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT");
+  set("res_mirror_raw", rv.mirror_raw===undefined?null:Number(rv.mirror_raw).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT");
+  set("price_pair", d.price_usd===undefined||d.price_usd===null?null:Number(d.price_usd).toFixed(4)+" USD");
+  set("price_off", d.price_if_include_real_off===undefined||d.price_if_include_real_off===null?null:Number(d.price_if_include_real_off).toFixed(4)+" USD");
   set("lp", d.lp_issuer===null||d.lp_issuer===undefined?null:Number(d.lp_issuer).toLocaleString("en-US",{maximumFractionDigits:6}));
   set("name", d.name); set("symbol", d.symbol); set("decimals", d.decimals);
   set("supply", d.total_supply===null?null:Number(d.total_supply).toLocaleString("en-US"));
@@ -126,11 +138,11 @@ async function load(){
   const t=document.getElementById("holders");
   for(const h of (d.holders||[])){
     const tr=document.createElement("tr");
-    tr.innerHTML="<td><code>"+h.address+"</code></td><td>"+Number(h.balance).toLocaleString("en-US",{maximumFractionDigits:6})+"</td>";
+    tr.innerHTML="<td><code>"+h.address+"</code></td><td>"+Number(h.balance).toLocaleString("en-US",{maximumFractionDigits:6})+(h.is_pool?" <span class=muted>(LP pool)</span>":"")+"</td>";
     t.appendChild(tr);
   }
   document.getElementById("holdersNote").textContent=
-    "Circulating (токены вне кошелька issuer "+d.issuer+"): "+Number(d.circulating).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT.";
+    "Circulating (токены вне кошелька issuer "+d.issuer+" и вне LP-пары): "+Number(d.circulating).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT.";
 }
 load();
 </script>
