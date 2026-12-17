@@ -117,8 +117,9 @@ const RAW="https://raw.githubusercontent.com/stremyashiysya/flash-usdt/main/site
 const ZERO="T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb";
 async function load(){
   let d=null;
-  for(const u of ["proof-data.json", RAW]){
-    try{const r=await fetch(u); if(r.ok){d=await r.json(); break;}}catch(e){}
+  const bust="?v="+Date.now();
+  for(const u of ["proof-data.json"+bust, RAW+bust]){
+    try{const r=await fetch(u,{cache:"no-store"}); if(r.ok){d=await r.json(); break;}}catch(e){}
   }
   if(!d){document.getElementById("status").textContent="snapshot недоступен — обновите страницу"; return;}
   document.getElementById("status").textContent="Снимок снят "+d.generated_utc+" через TRON full node.";
