@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T09:15:02Z",
+  "generated_utc": "2026-12-17T09:19:49Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -22,7 +22,7 @@
     "note": "mirror.balanceOf(pair) = rawBalanceOf(pair) + баланс реального USDT у pair (includeReal = 1), поэтому зеркальный резерв завышен на сумму USDT в паре"
   },
   "price_usd": 0.5,
-  "lp_issuer": null,
+  "lp_issuer": 835.799215,
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
@@ -58,5 +58,6 @@
     "events": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/events",
     "explorer": "https://tronscan.org/#/token20/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB"
   },
-  "price_if_include_real_off": 1.0
+  "price_if_include_real_off": 1.0,
+  "lp_total": 835.800215
 }
