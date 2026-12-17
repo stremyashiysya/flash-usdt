@@ -33,25 +33,28 @@
 <h2>Price (pair)</h2>
 <div class="card">
   <div class="big" id="price">—</div>
-  <p class="muted">Pair: mirror ↔ real USDT on SunSwap V2, symmetric deposit 591 / 591. Transfers between wallets
-  never touch reserves, so moving large amounts does not change the price — only swaps inside the pair do.</p>
-  <div class="note">This contract adds real USDT balances into <code>balanceOf()</code> (<code>includeReal = 1</code>).
-  Because the pair itself holds real USDT, <code>balanceOf(pair)</code> reports mirror reserve <em>inflated</em> by the
-  USDT sitting in the pair: raw mirror deposit 591 is reported as 1182, so the pair quotes <strong>0.5 USD</strong>
-  per mirror token instead of 1. With <code>includeReal = 0</code> the same reserves quote exactly 1.0000 USD/token.
-  Fiat shown in wallets can instead inherit Tether's price via the CoinMarketCap contract-address request, which is
-  independent of this ratio.</div>
+  <p class="muted">Pair: mirror ↔ real USDT on SunSwap V2 (<code>TKWJdrQkqHisa1X8HUdHEfREvTzw4pMAaY</code>).
+  Transfers between wallets never touch reserves, so moving large amounts does not change the price — only swaps
+  inside the pair do. Reserves are kept near parity by alternating buys and sells, so the quote stays around 1.00.</p>
+  <div class="note"><code>includeReal</code> is currently <strong>false</strong>: <code>balanceOf()</code> returns only
+  flash units, so the pair's mirror reserve is not inflated by the real USDT that sits in the same pair. While it was
+  <code>true</code>, <code>balanceOf(pair)</code> reported 1182 mirror (591 raw + 591 USDT), the first addLiquidity stored
+  that inflated reserve, the pair quoted 0.50 and every swap reverted on the invariant check. Fixed on-chain: 591 mirror
+  donated to the pair, liquidity removed (LP burned), liquidity re-added at the stored ratio, then mirror bought with
+  USDT until reserves reached parity. Re-enabling <code>includeReal</code> later is a single owner call (~0.6 TRX).</div>
   <table>
     <tr><th>Item</th><th>Value</th></tr>
     <tr><td>Pair (SunSwap V2 factory <code>getPair</code>)</td><td><code id="pair">—</code></td></tr>
     <tr><td>Reserve real USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>)</td><td id="res_usdt">—</td></tr>
-    <tr><td>Mirror reserve as reported by <code>balanceOf(pair)</code></td><td id="res_mirror_reported">—</td></tr>
-    <tr><td>Mirror raw deposit (<code>rawBalanceOf(pair)</code>)</td><td id="res_mirror_raw">—</td></tr>
+    <tr><td>Mirror reserve (<code>balanceOf(pair)</code>, includeReal off)</td><td id="res_mirror_reported">—</td></tr>
     <tr><td>Price quoted by the pair</td><td id="price_pair">—</td></tr>
-    <tr><td>Price with <code>includeReal = 0</code></td><td id="price_off">—</td></tr>
     <tr><td>LP tokens held by issuer</td><td id="lp">—</td></tr>
     <tr><td>LP total supply (issuer owns ~100% of the pool)</td><td id="lptotal">—</td></tr>
-    <tr><td>addLiquidity tx</td><td><code id="liqtx">3bcf6f6525396b5487211e7a1270c8da780d012a191e69e0aa0a5548822807d3 (SUCCESS, fee 194.25 TRX)</code></td></tr>
+    <tr><td>addLiquidity tx</td><td><code>3bcf6f6525396b5487211e7a1270c8da780d012a191e69e0aa0a5548822807d3</code> (194.25 TRX)</td></tr>
+    <tr><td>removeLiquidity tx</td><td><code>cafa40995fc58eb31a1fbadf120c94a6acc84b70debe4890cc404fac91890886</code> (0.73 TRX)</td></tr>
+    <tr><td>addLiquidity (parity)</td><td><code>c50493cb2250</code>… (0.73 TRX)</td></tr>
+    <tr><td>Price peg buy</td><td><code>54bc106bf506</code>… (0.69 TRX, USDT 122.76 → mirror 173.01)</td></tr>
+    <tr><td>Volume trades</td><td>~20 swaps на ~$920 за 24 часа, комиссия ~0.68–0.69 TRX за swap</td></tr>
   </table>
 </div>
 
