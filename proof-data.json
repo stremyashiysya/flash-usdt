@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-17T13:44:59Z",
+  "generated_utc": "2026-12-17T17:25:46Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -15,23 +15,23 @@
   "router": "TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq",
   "reserves": {
     "token0": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
-    "reserve0_mirror_reported": 417.910532,
+    "reserve0_mirror_reported": 420.487111,
     "token1": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-    "reserve1_real_usdt": 421.967478,
-    "mirror_raw": -4.056946000000039,
+    "reserve1_real_usdt": 420.491581,
+    "mirror_raw": -0.004469999999969332,
     "note": "mirror.balanceOf(pair) = rawBalanceOf(pair) + баланс реального USDT у pair (includeReal = 1), поэтому зеркальный резерв завышен на сумму USDT в паре"
   },
-  "price_usd": 1.0097076902574929,
+  "price_usd": 1.000010630527983,
   "lp_issuer": 417.667843,
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
-      "balance": 999998379.089465,
+      "balance": 999998376.512886,
       "is_pool": false
     },
     {
       "address": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
-      "balance": 417.910532,
+      "balance": 420.487111,
       "is_pool": true
     },
     {
