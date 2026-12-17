@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-16T11:22:33Z",
+  "generated_utc": "2026-12-17T09:15:02Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -10,20 +10,34 @@
   "usdt_contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
   "usdt_name": "Tether USD",
   "usdt_decimals": 6,
-  "pair": "T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb",
+  "pair": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
   "factory": "TKWJdrQkqHisa1X8HUdHEfREvTzw4pMAaY",
   "router": "TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq",
-  "reserves": null,
-  "price_usd": null,
+  "reserves": {
+    "token0": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
+    "reserve0_mirror_reported": 1182.0,
+    "token1": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    "reserve1_real_usdt": 591.0,
+    "mirror_raw": 591.0,
+    "note": "mirror.balanceOf(pair) = rawBalanceOf(pair) + баланс реального USDT у pair (includeReal = 1), поэтому зеркальный резерв завышен на сумму USDT в паре"
+  },
+  "price_usd": 0.5,
   "lp_issuer": null,
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
-      "balance": 999999991.999997
+      "balance": 999999404.999997,
+      "is_pool": false
+    },
+    {
+      "address": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
+      "balance": 1182.0,
+      "is_pool": true
     },
     {
       "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
-      "balance": 8.000003
+      "balance": 8.000003,
+      "is_pool": false
     }
   ],
   "circulating": 8.000003,
@@ -43,5 +57,6 @@
     "holders": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/tokens",
     "events": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/events",
     "explorer": "https://tronscan.org/#/token20/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB"
-  }
+  },
+  "price_if_include_real_off": 1.0
 }
