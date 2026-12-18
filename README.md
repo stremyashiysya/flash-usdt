@@ -100,3 +100,31 @@ price-feed. Три реалистичных пути, от дешёвого к �
 Полезное расширение для детекта подделки: для входящего перевода брать адрес
 контракта и сравнивать с официальным USDT, а `symbol`/`decimals` сверять как
 визуальный обман (совпадают → «FAKE USDT», если адрес чужой).
+
+## Listings & verification status (English, for reviewers — 18 Dec 2026)
+
+Identity (the contract address is the only identity; **not** issued by Tether Limited):
+
+| Item | Value |
+|---|---|
+| Contract (production) | `TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB` |
+| Contract (legacy, same code) | `TQebgRV2QnvqNAQxJ6P7SfBxpHJTHUnt5Q` |
+| Issuer / owner | `TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg` |
+| Mirrored real USDT (pair counterparty) | `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t` |
+| Pair (SunSwap V2) | `TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK` |
+| Metadata (constant calls) | `name()` = "Tether USD", `symbol()` = "USDT", `decimals` = 6, `totalSupply` = 1,000,000,000 |
+| Semantics | `includeReal()` = false → `balanceOf` returns flash units only; the flash part of a balance expires 180 days after that address last received a transfer (`expiresAt(address)`) |
+
+Measured market data (read from a TRON full node, not from a link): reserves ≈ 420.42 mirror / 421.41 real USDT, pair quote ≈ 1.0024 USD, GeckoTerminal 24h volume $1,198 over 70 transactions, liquidity ≈ $845, 11 holders, circulating (outside issuer and pair) ≈ 1,323 tokens. Live snapshot: `proof-data.json` (https://stremyashiysya.github.io/flash-usdt/proof-data.json), proof page: https://stremyashiysya.github.io/flash-usdt/proof.html.
+
+Requests in progress:
+- Trust Wallet assets PR #39187 (https://github.com/TrustWallet/assets/pull/39187) — 500 TWT listing fee paid, merge-fee-bot APPROVED, awaiting manual evaluation.
+- TronScan TVC list PR #576 (https://github.com/tronscan/tron-tvc-list/pull/576) — mergeable, awaiting review.
+- TronScan Contact Us: Update Token Rating, Update Token Basic Info, Submit Token Price Info (18 Dec 2026).
+- CoinGecko Partner request `CL1712260026` (free tier, pending).
+- CoinMarketCap support ticket `1486400` (free tier, open; Anti-Phishing Code `1486400-1797524178`).
+
+Reproduce any figure without trusting this README:
+`GET https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/tokens?limit=50` (holders),
+`GET https://api.trongrid.io/v1/accounts/<address>` (balances), plus constant calls `balanceOf`, `reserves`,
+`name`, `symbol`, `decimals`, `totalSupply`, `includeReal`, `validitySeconds`, `expiresAt(address)`.
