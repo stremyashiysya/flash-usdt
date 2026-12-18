@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T10:35:29Z",
+  "generated_utc": "2026-12-18T11:59:35Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -31,77 +31,77 @@
       "balance": 999998376.502371,
       "is_pool": false,
       "expires_utc": "2027-06-16T10:35:18Z",
-      "valid_days": 180.0
+      "valid_days": 179.9
     },
     {
       "address": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
       "balance": 420.497626,
       "is_pool": true,
       "expires_utc": "2027-06-16T10:35:03Z",
-      "valid_days": 180.0
+      "valid_days": 179.9
     },
     {
       "address": "TX2XPVEy4CwKwDHiSv6Ea3zZRfUNkpHhC6",
       "balance": 295.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:28:30Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
       "balance": 208.000003,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:28:51Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TVYMQaGD3zbbNSMLfJqNAg2ZugbtAoFnMW",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:41:48Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TQt6DzQWev4xjZZh4VtiwFmr2fy2tAn2NE",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:36:03Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TPFcwpNtNpL14Xf8u6c5x6DA1At2xf1Hcp",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:37:48Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TGKg9Q3tj4tH9bpxfxcH3cji139bE3ZJhZ",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:32:30Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TGA6DpF2P1rqCrSFeHTPa2rqBVuywdXYpz",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:30:36Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TFBmLM1MTh6xEaz2htuP6WGEKTNzFaQayP",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:39:51Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     },
     {
       "address": "TCYfbNfSJLK7vExpU8YAspRakxegbWeyJM",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-15T10:34:15Z",
-      "valid_days": 179.0
+      "valid_days": 178.9
     }
   ],
   "circulating": 1203.000003,
