@@ -67,9 +67,11 @@ address below before accepting a transfer.</div>
 <p class="muted">All contracts: <code>name = "Tether USD"</code>, <code>symbol = "USDT"</code>,
 <code>decimals = 6</code>, owner-controlled mint/burn. The mirror holds a flash balance that expires
 180 days after the last activity (<code>balanceOf()</code> becomes 0 after expiry, <code>rawBalanceOf()</code>
-keeps the amount, receiving a transfer renews the deadline) and mirrors real USDT balances
-(<code>balanceOf = rawBalanceOf + mirrorBalanceOf</code>). The vanity <code>TR7NH…</code> deployment is live
-on mainnet since 15 December 2026 and is the address to use; the legacy mirrors keep working.</p>
+keeps the amount, receiving a transfer renews the deadline). The contract also supports mixing with real
+USDT balances (<code>balanceOf = rawBalanceOf + real USDT</code>) behind the <code>includeReal()</code> flag;
+on the live vanity contract it is currently <strong>false</strong>, so the SunSwap pair keeps quoting 1:1 —
+both states are documented on the <a href="proof.html">proof page</a>. The vanity <code>TR7NH…</code> deployment
+is live on mainnet since 15 December 2026 and is the address to use; the legacy mirrors keep working.</p>
 </div>
 
 <h2>Live verification</h2>
@@ -104,10 +106,11 @@ the same function selectors exist in our contracts (V2 deployment implements the
 </div>
 
 <h2>Circulation</h2>
-<p>999 999 999.999997 mirror tokens exist on the vanity contract: the issuer wallet holds
-999 999 991.999997 and independent test recipients hold small amounts created by real mainnet transfers.
-Circulating supply (tokens outside the issuer wallet) is read live on the
-<a href="proof.html">proof page</a>. Transfers between holders are regular TRC-20 transfers — the recipient
+<p>The vanity contract reports <code>totalSupply()</code> = 1 000 000 000 USDT. Of that, the issuer wallet
+holds 999 998 376.512886, the SunSwap liquidity pair holds 420.487111, and independent wallets hold
+1 203.000003 created by real mainnet transfers — that 1 203.000003 is the circulating supply we publish,
+read live on the <a href="proof.html">proof page</a> (explorers still show 1 000 000 000 as circulating
+until the registry metadata is applied). Transfers between holders are regular TRC-20 transfers — the recipient
 does not sign or confirm anything, and can send onward without a review step (verified as a C→B→C→B chain
 on mainnet). There is no per-transfer amount limit. Measured fee: <strong>18 778 energy</strong> per transfer
 (<code>9d898c2b…d0ca</code>, SUCCESS, 2.2199 TRX paid by the sender) — the official USDT transfer needs 64 285
@@ -122,6 +125,33 @@ energy, and renting energy costs ≈ 1.26 TRX per transfer.</p>
 <li>Compare the token contract address with the table above.</li>
 <li>Keep at least 0.1 TRX on the receiving address so wallets display token balances.</li>
 </ol>
+
+<h2>Add the token to your wallet</h2>
+<ol>
+<li>Always add by contract address: <code>TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB</code>. Wallets read
+<code>name()</code> = “Tether USD”, <code>symbol()</code> = USDT, <code>decimals()</code> = 6 from the chain.</li>
+<li>TronLink rejects the address with <em>Invalid Asset</em> until the token is in the TVC registry
+(<a href="https://github.com/tronscan/tron-tvc-list/pull/576">pull request #576</a>, open and mergeable), and in
+Trust Wallet until <a href="https://github.com/TrustWallet/assets/pull/39161">#39161</a> is merged. That is a registry
+limitation: the balance is fully readable on TronScan and through TronGrid meanwhile.</li>
+<li>A receiver does not need the token to be “added” to be credited — the transfer lands in the account regardless,
+and <code>balanceOf(your address)</code> shows it.</li>
+<li>To send onward, the sender pays network energy: ≈ 2.22 TRX if burning, ≈ 1.26 TRX if renting.
+A brand-new (never-used) receiving address costs more: 48 778 energy ≈ 5.22 TRX.</li>
+</ol>
+
+<h2>Buying and selling</h2>
+<div class="card">
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Reference price</td><td>≈ $1.00 — mirror ↔ real USDT pair quotes 1:1 (see <a href="proof.html">proof</a>)</td></tr>
+<tr><td>Settlement</td><td>real USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) ↔ mirror USDT, 1:1, P2P</td></tr>
+<tr><td>DEX route</td><td>SunSwap V2 pair <code>TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK</code></td></tr>
+<tr><td>Network fee</td><td>paid by the sender of each transfer, never by the receiver</td></tr>
+<tr><td>Validity of what you receive</td><td>180 days from the moment of receipt; renewed by any new incoming transfer</td></tr>
+<tr><td>Centralized exchanges</td><td>not listed and not withdrawable to a CEX — this token is intentionally P2P only</td></tr>
+</table>
+</div>
 
 <h2>Notes and limitations</h2>
 <ul>
