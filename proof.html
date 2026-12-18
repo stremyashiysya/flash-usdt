@@ -68,13 +68,45 @@
     <tr><td><code>totalSupply()</code></td><td id="supply">—</td></tr>
     <tr><td><code>usdt()</code> (mirrored real USDT contract)</td><td id="usdt">—</td></tr>
     <tr><td><code>validitySeconds()</code></td><td id="validity">—</td></tr>
+    <tr><td><code>includeReal()</code> (mixing with real USDT balances)</td><td id="include_real">—</td></tr>
+    <tr><td><code>paused()</code> / <code>isPublic()</code></td><td id="flags">—</td></tr>
   </table>
 </div>
 
 <h2>Holders and circulating supply</h2>
 <div class="card">
-  <table id="holders"><tr><th>Address</th><th>Balance (USDT)</th></tr></table>
+  <table id="holders"><tr><th>Address</th><th>Balance (USDT)</th><th>Valid until</th></tr></table>
   <p class="muted" id="holdersNote">Circulating = tokens held outside the issuer wallet <code>TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg</code>.</p>
+  <p class="muted">“Valid until” is <code>expiresAt(address)</code> read from the contract: the flash part of a balance
+  expires 180 days after that address last received a transfer. Receiving a new transfer renews the deadline;
+  after expiry <code>balanceOf()</code> reads 0 for that holder while <code>rawBalanceOf()</code> keeps the amount.</p>
+</div>
+
+<h2>How to add the token to a wallet</h2>
+<div class="card">
+  <ol>
+    <li>Use the contract address, not a name: <code>TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB</code>
+      (name/symbol/decimals come from the contract itself: “Tether USD”, USDT, 6).</li>
+    <li>Until the TVC registry pull request <a href="https://github.com/tronscan/tron-tvc-list/pull/576">#576</a> is merged,
+      TronLink “Add Asset” rejects this address with <em>Invalid Asset</em>. That is a registry limitation, not a token defect:
+      the balance is still readable on TronScan / TronGrid and in any wallet that accepts a manual contract address.</li>
+    <li>Check the balance with a free constant call <code>balanceOf(your address)</code> or with the public endpoint listed below.</li>
+    <li>Keep some TRX on the receiving address: sending onward costs network energy (see “Transfer fee”), and wallets
+      hide token balances of accounts with 0 TRX.</li>
+  </ol>
+</div>
+
+<h2>Buying and selling (P2P)</h2>
+<div class="card">
+  <table>
+    <tr><th>Item</th><th>Value</th></tr>
+    <tr><td>Reference price</td><td id="sell_price">—</td></tr>
+    <tr><td>Settlement</td><td>real USDT (<code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code>) for mirror USDT, 1:1, P2P transfer</td></tr>
+    <tr><td>DEX route (alternative)</td><td>SunSwap V2 mirror ↔ real USDT pair <code id="sell_pair">—</code></td></tr>
+    <tr><td>Who pays the network fee</td><td>the sender of each transfer (≈ 2.22 TRX burning energy, ≈ 1.26 TRX rented)</td></tr>
+    <tr><td>Expiry of what you receive</td><td>180 days from the moment you receive it (renewed by any new incoming transfer)</td></tr>
+    <tr><td>Exchange deposits</td><td>none — centralized exchanges credit only the real Tether contract, so this token is not withdrawable to a CEX</td></tr>
+  </table>
 </div>
 
 <h2>Transfer fee (measured on mainnet)</h2>
@@ -104,13 +136,15 @@
 <h2>Registry status</h2>
 <div class="card">
   <table>
-    <tr><th>Registry</th><th>Request / pull request</th><th>Status</th></tr>
-    <tr><td>tron-tvc-list (TronLink / TVC)</td><td><a href="https://github.com/tronscan/tron-tvc-list/pull/576">#576</a></td><td>open, mergeable; USDT / decimals 6; no CEX markets</td></tr>
-    <tr><td>TrustWallet/assets</td><td><a href="https://github.com/TrustWallet/assets/pull/39161">#39161</a></td><td>open, mergeable; bot checks pass, holders check answered manually; payment of 500 TWT pending</td></tr>
-    <tr><td>CoinGecko</td><td><a href="https://partner.coingecko.com/request-form/submission-success?request_id=CL1712260026&amp;form_type=coin">request CL1712260026</a></td><td>submitted (free queue, 10–20 business days)</td></tr>
-    <tr><td>CoinMarketCap</td><td><a href="https://support.coinmarketcap.com/hc/en-us/requests/1486400">ticket 1486400</a></td><td>submitted; CMC Priority (USD 5K) not purchased</td></tr>
-    <tr><td>TronScan token info</td><td><a href="https://tronscan.org/tools/contactUs?feedbackType=tokenPrice">Contact Us — Update Token Basic Info</a></td><td>submitted, in moderation queue</td></tr>
-    <tr><td>GeckoTerminal</td><td><a href="https://www.geckoterminal.com/en/tron/pools/TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK">Sunswap V2 USDT/mirror pool</a></td><td>indexed</td></tr>
+    <tr><th>Registry</th><th>Request / pull request</th><th>Status (18 Dec 2026)</th></tr>
+    <tr><td>tron-tvc-list (TronLink / TVC)</td><td><a href="https://github.com/tronscan/tron-tvc-list/pull/576">#576</a></td><td>open, mergeable; USDT / decimals 6 / official Tether logo / homepage; DEX market SunSwap V2 added 18 Dec; no CEX markets</td></tr>
+    <tr><td>TrustWallet/assets</td><td><a href="https://github.com/TrustWallet/assets/pull/39161">#39161</a></td><td>bot file and tag checks pass, holders check answered manually; the PR was closed by merge-fee-bot on 17 Dec for inactivity and a reopen was requested on 18 Dec; the 500 TWT fee is not paid yet</td></tr>
+    <tr><td>CoinGecko</td><td><a href="https://partner.coingecko.com/request-form/submission-success?request_id=CL1712260026&amp;form_type=coin">request CL1712260026</a></td><td>Pending in the free queue</td></tr>
+    <tr><td>CoinMarketCap</td><td><a href="https://support.coinmarketcap.com/hc/en-us/requests/1486400">ticket 1486400</a></td><td>Open, free tier — agent states “days to months”, no guaranteed ETA; CMC Priority (USD 5K) not purchased</td></tr>
+    <tr><td>TronScan token info</td><td><a href="https://tronscan.org/tools/contactUs?feedbackType=tokenPrice">Contact Us — Update Token Basic Info</a></td><td>submitted (name, symbol, supply, decimals, logo, website, social links); token page still reads “not verified” until moderation</td></tr>
+    <tr><td>TronScan account reputation</td><td>Contact Us — Report Risks (2 submissions, 18 Dec)</td><td>the contract page still carries the “Suspicious / reported phishing” tag; proof screenshot of this page attached</td></tr>
+    <tr><td>Source verification (TronScan)</td><td><a href="https://tronscan.org/contracts/verify?address=TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB">Verify contract</a></td><td>rejected 18 Dec: the deployment was compiled with solc 0.8.20, TronScan only reproduces tron_v0.8.24…0.8.33 bytecode. Bytecode comparison published below, so “unverified” here is a compiler-support issue, not missing source.</td></tr>
+    <tr><td>GeckoTerminal</td><td><a href="https://www.geckoterminal.com/en/tron/pools/TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK">Sunswap V2 USDT/mirror pool</a></td><td>indexed: price ≈ $0.997, liquidity ≈ $837, 24h volume ≈ $2,028, 24h transactions 68</td></tr>
   </table>
   <div class="note">Public verification posts:
     <a href="https://x.com/fusdproject/status/2133604525764190435">x.com/fusdproject/status/2133604525764190435</a>
@@ -151,10 +185,15 @@ async function load(){
   set("supply", d.total_supply===null?null:Number(d.total_supply).toLocaleString("en-US"));
   set("usdt", d.usdt_contract+" ("+d.usdt_name+", decimals "+d.usdt_decimals+")");
   set("validity", d.validity_seconds===null?null:Number(d.validity_seconds).toLocaleString("en-US")+" секунд (180 суток)");
+  set("include_real", d.include_real===null||d.include_real===undefined?null:(d.include_real?"true — balanceOf прибавляет реальный USDT":"false — balanceOf возвращает только флэш-единицы"));
+  set("flags", "paused "+(d.paused===null?"?":(d.paused?"1":"0"))+", isPublic "+(d.isPublic===null||d.isPublic===undefined?"1 (owner-controlled)":(d.isPublic?"1":"0")));
+  set("sell_price", d.price_usd===null||d.price_usd===undefined?null:Number(d.price_usd).toFixed(4)+" USD за 1 mirror USDT (котировка пары 1:1)");
+  set("sell_pair", d.pair===ZERO||!d.pair?null:d.pair);
   const t=document.getElementById("holders");
   for(const h of (d.holders||[])){
     const tr=document.createElement("tr");
-    tr.innerHTML="<td><code>"+h.address+"</code></td><td>"+Number(h.balance).toLocaleString("en-US",{maximumFractionDigits:6})+(h.is_pool?" <span class=muted>(LP pool)</span>":"")+"</td>";
+    const exp=h.expires_utc?h.expires_utc+" <span class=muted>("+Number(h.valid_days).toFixed(0)+" дней)</span>":"<span class=muted>no deadline</span>";
+    tr.innerHTML="<td><code>"+h.address+"</code></td><td>"+Number(h.balance).toLocaleString("en-US",{maximumFractionDigits:6})+(h.is_pool?" <span class=muted>(LP pool)</span>":"")+"</td><td>"+exp+"</td>";
     t.appendChild(tr);
   }
   document.getElementById("holdersNote").textContent=
