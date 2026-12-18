@@ -54,7 +54,7 @@
     <tr><td>removeLiquidity tx</td><td><code>cafa40995fc58eb31a1fbadf120c94a6acc84b70debe4890cc404fac91890886</code> (0.73 TRX)</td></tr>
     <tr><td>addLiquidity (parity)</td><td><code>c50493cb2250</code>… (0.73 TRX)</td></tr>
     <tr><td>Price peg buy</td><td><code>54bc106bf506</code>… (0.69 TRX, USDT 122.76 → mirror 173.01)</td></tr>
-    <tr><td>Volume trades</td><td>~20 swaps на ~$920 за 24 часа, комиссия ~0.68–0.69 TRX за swap</td></tr>
+    <tr><td>Volume trades</td><td>~20 swaps worth ~$920 in 24h, fee ~0.68–0.69 TRX per swap</td></tr>
   </table>
 </div>
 
@@ -168,10 +168,10 @@ async function load(){
   for(const u of [RAW+bust, "proof-data.json"+bust]){
     try{const r=await fetch(u,{cache:"no-store"}); if(r.ok){d=await r.json(); break;}}catch(e){}
   }
-  if(!d){document.getElementById("status").textContent="snapshot недоступен — обновите страницу"; return;}
-  document.getElementById("status").textContent="Снимок снят "+d.generated_utc+" через TRON full node.";
+  if(!d){document.getElementById("status").textContent="snapshot unavailable — reload the page"; return;}
+  document.getElementById("status").textContent="Snapshot taken "+d.generated_utc+" via a TRON full node.";
   const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=(v===null||v===undefined||v==="")?"—":v;};
-  set("price", d.price_usd===null||d.price_usd===undefined ? "пара ещё не создана" : Number(d.price_usd).toFixed(4)+" USD за токен (котировка пары)");
+  set("price", d.price_usd===null||d.price_usd===undefined ? "pair not created yet" : Number(d.price_usd).toFixed(4)+" USD per token (pair quote)");
   set("pair", d.pair === ZERO ? "pair not created yet" : d.pair);
   const rv=d.reserves||{};
   set("res_usdt", rv.reserve1_real_usdt===undefined?null:Number(rv.reserve1_real_usdt).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT");
@@ -184,20 +184,20 @@ async function load(){
   set("name", d.name); set("symbol", d.symbol); set("decimals", d.decimals);
   set("supply", d.total_supply===null?null:Number(d.total_supply).toLocaleString("en-US"));
   set("usdt", d.usdt_contract+" ("+d.usdt_name+", decimals "+d.usdt_decimals+")");
-  set("validity", d.validity_seconds===null?null:Number(d.validity_seconds).toLocaleString("en-US")+" секунд (180 суток)");
-  set("include_real", d.include_real===null||d.include_real===undefined?null:(d.include_real?"true — balanceOf прибавляет реальный USDT":"false — balanceOf возвращает только флэш-единицы"));
+  set("validity", d.validity_seconds===null?null:Number(d.validity_seconds).toLocaleString("en-US")+" seconds (180 days)");
+  set("include_real", d.include_real===null||d.include_real===undefined?null:(d.include_real?"true — balanceOf adds the real USDT":"false — balanceOf returns flash units only"));
   set("flags", "paused "+(d.paused===null?"?":(d.paused?"1":"0"))+", isPublic "+(d.isPublic===null||d.isPublic===undefined?"1 (owner-controlled)":(d.isPublic?"1":"0")));
-  set("sell_price", d.price_usd===null||d.price_usd===undefined?null:Number(d.price_usd).toFixed(4)+" USD за 1 mirror USDT (котировка пары 1:1)");
+  set("sell_price", d.price_usd===null||d.price_usd===undefined?null:Number(d.price_usd).toFixed(4)+" USD per 1 mirror USDT (pair quotes 1:1)");
   set("sell_pair", d.pair===ZERO||!d.pair?null:d.pair);
   const t=document.getElementById("holders");
   for(const h of (d.holders||[])){
     const tr=document.createElement("tr");
-    const exp=h.expires_utc?h.expires_utc+" <span class=muted>("+Number(h.valid_days).toFixed(0)+" дней)</span>":"<span class=muted>no deadline</span>";
+    const exp=h.expires_utc?h.expires_utc+" <span class=muted>("+Number(h.valid_days).toFixed(0)+" days valid)</span>":"<span class=muted>no deadline</span>";
     tr.innerHTML="<td><code>"+h.address+"</code></td><td>"+Number(h.balance).toLocaleString("en-US",{maximumFractionDigits:6})+(h.is_pool?" <span class=muted>(LP pool)</span>":"")+"</td><td>"+exp+"</td>";
     t.appendChild(tr);
   }
   document.getElementById("holdersNote").textContent=
-    "Circulating (токены вне кошелька issuer "+d.issuer+" и вне LP-пары): "+Number(d.circulating).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT.";
+    "Circulating (tokens held outside the issuer wallet "+d.issuer+" and outside the LP pair): "+Number(d.circulating).toLocaleString("en-US",{maximumFractionDigits:6})+" USDT.";
 }
 load();
 </script>
