@@ -115,7 +115,7 @@ Identity (the contract address is the only identity; **not** issued by Tether Li
 | Metadata (constant calls) | `name()` = "Tether USD", `symbol()` = "USDT", `decimals` = 6, `totalSupply` = 1,000,000,000 |
 | Semantics | `includeReal()` = false → `balanceOf` returns flash units only; the flash part of a balance expires 180 days after that address last received a transfer (`expiresAt(address)`) |
 
-Measured market data (read from a TRON full node, not from a link): reserves ≈ 421.21 mirror / 422.05 real USDT, pair quote ≈ 1.0020 USD, GeckoTerminal 24h volume $1,203.42 over 66 transactions, liquidity ≈ $841.57, 19 holders, circulating (outside issuer and pair) ≈ 3,023 tokens. Live snapshot: `proof-data.json` (https://stremyashiysya.github.io/flash-usdt/proof-data.json), proof page: https://stremyashiysya.github.io/flash-usdt/proof.html.
+Measured market data (read from a TRON full node, not from a link): reserves ≈ 422.19 mirror / 421.78 real USDT, pair quote ≈ 0.9990 USD, GeckoTerminal 24h volume $1,454.90 over 73 transactions (32 buys / 41 sells), liquidity ≈ $841.04, 27 holders, circulating (outside issuer and pair) ≈ 3,823 tokens. Live snapshot: `proof-data.json` (https://stremyashiysya.github.io/flash-usdt/proof-data.json), proof page: https://stremyashiysya.github.io/flash-usdt/proof.html.
 
 Requests in progress:
 - Trust Wallet assets PR #39187 (https://github.com/TrustWallet/assets/pull/39187) — 500 TWT listing fee paid, merge-fee-bot APPROVED, awaiting manual evaluation.
