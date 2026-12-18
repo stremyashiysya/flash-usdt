@@ -124,6 +124,15 @@ Requests in progress:
 - CoinGecko Partner request `CL1712260026` (free tier, pending).
 - CoinMarketCap support ticket `1486400` (free tier, open; Anti-Phishing Code `1486400-1797524178`).
 
+Logo used in every listing request: the original Tether USDT logo, taken byte-for-byte from the Trust Wallet
+assets master file `blockchains/tron/assets/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/logo.png` (300×300 RGB,
+sha256 `1c2ecfc8c08a821a4839f2ae0df1d8796a8df233939b537b4e26514fa4f91196`) and resampled to 512×512 PNG
+(sha256 `55ac1b7aba1b07ddc476be7646d2b2f14f23768f2b7cb5633871b77caf9e861d`). Both files are served from this
+repo: `assets/logo.png` (512×512, what TVC PR #576 `logoURI` and the Trust PR `logo.png` point at) and
+`assets/logo_usdt_original_300.png` (the unmodified source). CoinGecko and GeckoTerminal still show `image_url:
+null` because this token has no CoinGecko coin entry yet; the logo URL is submitted with the CoinGecko partner
+request `CL1712260026`.
+
 Reproduce any figure without trusting this README:
 `GET https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/tokens?limit=50` (holders),
 `GET https://api.trongrid.io/v1/accounts/<address>` (balances), plus constant calls `balanceOf`, `reserves`,
