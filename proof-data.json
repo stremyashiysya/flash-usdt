@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T15:50:06Z",
+  "generated_utc": "2026-12-18T21:31:25Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -17,104 +17,118 @@
   "router": "TNJVzGqKBWkJxJB5XYSqGAwUTV15U24pPq",
   "reserves": {
     "token0": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
-    "reserve0_mirror_reported": 422.185594,
+    "reserve0_mirror_reported": 453.518242,
     "token1": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-    "reserve1_real_usdt": 421.783563,
-    "mirror_raw": 0.4020309999999654,
+    "reserve1_real_usdt": 453.518451,
+    "mirror_raw": -0.00020900000004075991,
     "note": "С snapshot снимается reserve0 = mirror.balanceOf(pair). Пока includeReal = false это только raw-флэш-единицы пары; при includeReal = true balanceOf(pair) прибавляет реальный USDT, который лежит в той же паре, и котировка пары падает до ~0.5 (см. price_if_include_real_off)."
   },
-  "price_usd": 0.99904773870612,
+  "price_usd": 1.0000004608414408,
   "lp_issuer": 417.667843,
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
-      "balance": 999995754.814403,
+      "balance": 999995037.428625,
       "is_pool": false,
-      "expires_utc": "2027-06-16T15:41:33Z",
+      "expires_utc": "2027-06-16T20:41:51Z",
+      "valid_days": 180.0
+    },
+    {
+      "address": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
+      "balance": 453.518242,
+      "is_pool": true,
+      "expires_utc": "2027-06-16T21:30:57Z",
       "valid_days": 180.0
     },
     {
       "address": "TX2XPVEy4CwKwDHiSv6Ea3zZRfUNkpHhC6",
-      "balance": 455.0,
+      "balance": 387.133582,
       "is_pool": false,
-      "expires_utc": "2027-06-16T13:56:48Z",
-      "valid_days": 179.9
-    },
-    {
-      "address": "TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK",
-      "balance": 422.185594,
-      "is_pool": true,
-      "expires_utc": "2027-06-16T15:42:24Z",
+      "expires_utc": "2027-06-16T21:21:48Z",
       "valid_days": 180.0
     },
     {
       "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
-      "balance": 368.000003,
+      "balance": 363.946386,
       "is_pool": false,
-      "expires_utc": "2027-06-16T13:57:06Z",
-      "valid_days": 179.9
-    },
-    {
-      "address": "TVYMQaGD3zbbNSMLfJqNAg2ZugbtAoFnMW",
-      "balance": 200.0,
-      "is_pool": false,
-      "expires_utc": "2027-06-16T13:58:57Z",
-      "valid_days": 179.9
-    },
-    {
-      "address": "TQt6DzQWev4xjZZh4VtiwFmr2fy2tAn2NE",
-      "balance": 200.0,
-      "is_pool": false,
-      "expires_utc": "2027-06-16T13:58:09Z",
-      "valid_days": 179.9
-    },
-    {
-      "address": "TPFcwpNtNpL14Xf8u6c5x6DA1At2xf1Hcp",
-      "balance": 200.0,
-      "is_pool": false,
-      "expires_utc": "2027-06-16T13:58:24Z",
-      "valid_days": 179.9
+      "expires_utc": "2027-06-16T20:47:18Z",
+      "valid_days": 180.0
     },
     {
       "address": "TGKg9Q3tj4tH9bpxfxcH3cji139bE3ZJhZ",
       "balance": 200.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T13:57:39Z",
-      "valid_days": 179.9
+      "valid_days": 179.7
     },
     {
       "address": "TGA6DpF2P1rqCrSFeHTPa2rqBVuywdXYpz",
       "balance": 200.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T13:57:21Z",
-      "valid_days": 179.9
+      "valid_days": 179.7
     },
     {
       "address": "TFBmLM1MTh6xEaz2htuP6WGEKTNzFaQayP",
       "balance": 200.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T13:58:39Z",
-      "valid_days": 179.9
+      "valid_days": 179.7
     },
     {
       "address": "TCYfbNfSJLK7vExpU8YAspRakxegbWeyJM",
       "balance": 200.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T13:57:54Z",
-      "valid_days": 179.9
+      "valid_days": 179.7
+    },
+    {
+      "address": "TVYMQaGD3zbbNSMLfJqNAg2ZugbtAoFnMW",
+      "balance": 197.973165,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:52:12Z",
+      "valid_days": 180.0
+    },
+    {
+      "address": "TQt6DzQWev4xjZZh4VtiwFmr2fy2tAn2NE",
+      "balance": 180.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T13:58:09Z",
+      "valid_days": 179.7
+    },
+    {
+      "address": "TPFcwpNtNpL14Xf8u6c5x6DA1At2xf1Hcp",
+      "balance": 180.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T13:58:24Z",
+      "valid_days": 179.7
+    },
+    {
+      "address": "TWNMkjTZj2mya3ng2k9YT1a2zEScjmYkZm",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:26:15Z",
+      "valid_days": 180.0
     },
     {
       "address": "TUbF8nqsKoFt2AZWw8GSPQJgQbkdkNHrsB",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:27:15Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TULJCuFBN8cUYTpHjzeL4zX4eJSAjxFj68",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:46:12Z",
+      "valid_days": 179.8
+    },
+    {
+      "address": "TTLuNNsobEsaoahTE83Y613FxjipHxkpdp",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:27:24Z",
       "valid_days": 180.0
     },
     {
@@ -122,20 +136,34 @@
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:27:39Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TSJR656AZT8YKzQWFE4pn2qbSNC6dpCRyJ",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:47:39Z",
-      "valid_days": 180.0
+      "valid_days": 179.8
     },
     {
       "address": "TRtLC4T5qbC6Edfvm2QqL2pHP44W9pWv3d",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:46:33Z",
+      "valid_days": 179.8
+    },
+    {
+      "address": "TRR9qFzR9ZLeieqTEgomrc4vTH3PrpPMeB",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:28:24Z",
+      "valid_days": 180.0
+    },
+    {
+      "address": "TPgtt5dhWCZVdQXjxii94hh14HemDbhMnx",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:27:06Z",
       "valid_days": 180.0
     },
     {
@@ -143,6 +171,13 @@
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:47:12Z",
+      "valid_days": 179.8
+    },
+    {
+      "address": "TPKStDfFMfGEKgiwcJQdFpu46iD1vQAtaA",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:26:51Z",
       "valid_days": 180.0
     },
     {
@@ -150,6 +185,13 @@
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:47:24Z",
+      "valid_days": 179.8
+    },
+    {
+      "address": "TMLBkJa63yyRC8mHdAoavymMRCcBRuMNm8",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:27:45Z",
       "valid_days": 180.0
     },
     {
@@ -157,6 +199,20 @@
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:44:54Z",
+      "valid_days": 179.8
+    },
+    {
+      "address": "TKuL4fiJx8h7BnXsVYYLruPspEbpFsKaa6",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:26:33Z",
+      "valid_days": 180.0
+    },
+    {
+      "address": "TK7TjRMM8bkDqrHTCawGEKLVJeN2gZGJWa",
+      "balance": 100.0,
+      "is_pool": false,
+      "expires_utc": "2027-06-16T20:28:03Z",
       "valid_days": 180.0
     },
     {
@@ -164,59 +220,59 @@
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:26:36Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "THk2aDre7sZips5i9jWQMzNq5smZbeVS6E",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:26:51Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TH1VGvKwrwJgLr66bk6Unvwi5VHEaTVH9s",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:46:51Z",
-      "valid_days": 180.0
+      "valid_days": 179.8
     },
     {
       "address": "TEc2BX1igcZcPCUiLaUU1AxqeEB82qdkUm",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:27:27Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TELM54yqeS6cGehRPUacKeJxgCaKfmbdaY",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:27:51Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TDr87dRSEJbz9SH2j1yiajFZsPZJrDmBNK",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:27:03Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     },
     {
       "address": "TBWsZw2eWcmzG31zFYGBWjyju9Bfsj8KNB",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:48:00Z",
-      "valid_days": 180.0
+      "valid_days": 179.8
     },
     {
       "address": "TAkapQFxQ2CkZbXnMizrSrDdXbnR4ACF6E",
       "balance": 100.0,
       "is_pool": false,
       "expires_utc": "2027-06-16T15:28:03Z",
-      "valid_days": 180.0
+      "valid_days": 179.7
     }
   ],
-  "circulating": 3823.000003,
+  "circulating": 4509.053132999999,
   "fees": {
     "energy_per_transfer": 18778,
     "official_usdt_energy": 64285,
@@ -234,6 +290,5 @@
     "events": "https://api.trongrid.io/v1/contracts/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB/events",
     "explorer": "https://tronscan.org/#/token20/TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB"
   },
-  "price_if_include_real_off": 1049.1319400743632,
-  "lp_total": 417.668843
+  "lp_total": 448.447068
 }

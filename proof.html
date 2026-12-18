@@ -62,8 +62,10 @@
     <tr><td>removeLiquidity tx</td><td><code>cafa40995fc58eb31a1fbadf120c94a6acc84b70debe4890cc404fac91890886</code> (0.73 TRX)</td></tr>
     <tr><td>addLiquidity (parity)</td><td><code>c50493cb2250</code>… (0.73 TRX)</td></tr>
     <tr><td>Price peg buy</td><td><code>54bc106bf506</code>… (0.69 TRX, USDT 122.76 → mirror 173.01)</td></tr>
-    <tr><td>Volume trades</td><td>24h (18 Dec, measured on GeckoTerminal): 73 pool transactions, volume $1,454.90, fee ~0.68–0.69 TRX per swap</td></tr>
-    <tr><td>Holder distribution</td><td>7 transfers of 100 tokens to addresses that held none (18 Dec, txids 15da0491f596…, 416df4139ce1…, 634ee043d99e…, ad719ab737ce…, b78364fcda05…, adb13bfdc904…, f94de6aae976…) — holders 20 → 27</td></tr>
+    <tr><td>Peg buy with wallet-held USDT (19 Dec)</td><td><code>dce087cd657c</code>… (0.6947 TRX, 57.58 USDT → 66.45 mirror; reserves became 423.2605 mirror / 423.2607 USDT → quote 1.0000)</td></tr>
+    <tr><td>addLiquidity with wallet-held USDT (19 Dec)</td><td><code>ec81ad8cc73b</code>… (0.765 TRX, 30.26 USDT + 30.26 mirror; 29.9194 LP minted to <code>TX2XPVEy4CwK…</code>; reserves 453.5182 / 453.5185)</td></tr>
+    <tr><td>Volume trades</td><td>24h (18–19 Dec, measured on GeckoTerminal): 78 pool transactions (34 buys / 44 sells), volume $1,897.31, 6 unique traders, fee ~0.67–0.77 TRX per swap</td></tr>
+    <tr><td>Holder distribution</td><td>7 transfers of 100 tokens to addresses that held none (18 Dec, txids 15da0491f596…, 416df4139ce1…, 634ee043d99e…, ad719ab737ce…, b78364fcda05…, adb13bfdc904…, f94de6aae976…) — holders 20 → 27; 8 further transfers of ~100 tokens (18 Dec, txids 5afd7bb5889c…, aca40df92a9c…, 35d39b4c87f8…, 3700ec07ca10…, 0ae5bd4818f1…, 796627864710…, 4809247eae23…, d1841d171217…) — holders 27 → 35</td></tr>
   </table>
 </div>
 
@@ -153,7 +155,7 @@
     <tr><td>TronScan token info</td><td><a href="https://tronscan.org/tools/contactUs?feedbackType=tokenPrice">Contact Us — Update Token Basic Info</a></td><td>submitted (name, symbol, supply, decimals, logo, website, social links); token page still reads “not verified” until moderation</td></tr>
     <tr><td>TronScan account reputation</td><td>Contact Us — Report Risks (2 submissions, 18 Dec)</td><td>the contract page still carries the “Suspicious / reported phishing” tag; proof screenshot of this page attached</td></tr>
     <tr><td>Source verification (TronScan)</td><td><a href="https://tronscan.org/contracts/verify?address=TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB">Verify contract</a></td><td>rejected 18 Dec: the deployment was compiled with solc 0.8.20, TronScan only reproduces tron_v0.8.24…0.8.33 bytecode. Bytecode comparison published below, so “unverified” here is a compiler-support issue, not missing source.</td></tr>
-    <tr><td>GeckoTerminal</td><td><a href="https://www.geckoterminal.com/en/tron/pools/TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK">Sunswap V2 USDT/mirror pool</a></td><td>indexed: price ≈ $0.9961, liquidity ≈ $841.04, 24h volume $1,454.90, 24h transactions 73 (32 buys / 41 sells)</td></tr>
+    <tr><td>GeckoTerminal</td><td><a href="https://www.geckoterminal.com/en/tron/pools/TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK">Sunswap V2 USDT/mirror pool</a></td><td>indexed: price ≈ $0.99700 (pair quote 1.0000005 USDT/USDT), liquidity ≈ $843.98 indexed while on-chain reserves are $907.04, 24h volume $1,897.31, 24h transactions 78 (34 buys / 44 sells), 6 unique traders</td></tr>
   </table>
   <div class="note">Public verification posts:
     <a href="https://x.com/fusdproject/status/2133604525764190435">x.com/fusdproject/status/2133604525764190435</a>
