@@ -1,0 +1,28 @@
+# Flash USDT (TRON TRC-20)
+
+Token identity (the contract address is the only identity; not issued by Tether Limited):
+- Contract: TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB (production vanity address)
+- Legacy contract with the same code: TQebgRV2QnvqNAQxJ6P7SfBxpHJTHUnt5Q
+- Issuer / owner: TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg
+- Mirrored real USDT contract (used only inside the pair): TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t
+- Metadata read from the contract: name() "Tether USD", symbol() "USDT", decimals 6, totalSupply 1,000,000,000
+
+Markets and data:
+- SunSwap V2 pair mirror/USDT: TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK — https://www.geckoterminal.com/en/tron/pools/TD1oSRX7Nphp3iqhECXEERh8tH3ZxFshXK
+- Live on-chain snapshot (JSON, regenerated from a TRON full node): https://stremyashiysya.github.io/flash-usdt/proof-data.json
+- Proof page: https://stremyashiysya.github.io/flash-usdt/proof.html
+- Source and deployment log: https://github.com/stremyashiysya/flash-usdt
+- Social: https://x.com/fusdproject , https://t.me/fusd_project
+
+Semantics that differ from real USDT:
+- balanceOf() returns flash units only; includeReal() is false, so real USDT balances are not mixed in.
+- The flash part of a balance expires 180 days after that address last received a transfer (expiresAt(address)).
+- Reserves are kept near parity by alternating buys and sells, so the pair quotes about 1.00 USD per token.
+- Transfers between wallets never touch reserves; only swaps inside the pair move the price.
+
+Registry requests in progress (18 Dec 2026):
+- Trust Wallet assets PR #39187 (fee 500 TWT paid, bot approved) — https://github.com/TrustWallet/assets/pull/39187
+- TronScan TVC list PR #576 — https://github.com/tronscan/tron-tvc-list/pull/576
+- TronScan reputation + basic info + price info requests (Contact Us)
+- CoinGecko Partner request CL1712260026 (free tier)
+- CoinMarketCap support ticket 1486400 (free tier)
