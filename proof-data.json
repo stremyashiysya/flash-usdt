@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-18T12:56:08Z",
+  "generated_utc": "2026-12-18T13:08:45Z",
   "token": "TR7NHc4VwwBwPjynRm8SU5JAxSVskGfYwB",
   "issuer": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
   "name": "Tether USD",
@@ -28,7 +28,7 @@
   "holders": [
     {
       "address": "TMueYaYmj2z1MGh4fxSYteyJ91TCXbpyMg",
-      "balance": 999998376.581765,
+      "balance": 999998256.581765,
       "is_pool": false,
       "expires_utc": "2027-06-16T12:55:30Z",
       "valid_days": 180.0
@@ -42,17 +42,17 @@
     },
     {
       "address": "TX2XPVEy4CwKwDHiSv6Ea3zZRfUNkpHhC6",
-      "balance": 295.0,
+      "balance": 355.0,
       "is_pool": false,
-      "expires_utc": "2027-06-15T10:28:30Z",
-      "valid_days": 178.9
+      "expires_utc": "2027-06-16T13:05:06Z",
+      "valid_days": 180.0
     },
     {
       "address": "TBeDm5q22SHu1v3a7wvAQb6xZQneuEj2ZN",
-      "balance": 208.000003,
+      "balance": 268.000003,
       "is_pool": false,
-      "expires_utc": "2027-06-15T10:28:51Z",
-      "valid_days": 178.9
+      "expires_utc": "2027-06-16T13:05:21Z",
+      "valid_days": 180.0
     },
     {
       "address": "TVYMQaGD3zbbNSMLfJqNAg2ZugbtAoFnMW",
@@ -104,7 +104,7 @@
       "valid_days": 178.9
     }
   ],
-  "circulating": 1203.000003,
+  "circulating": 1323.000003,
   "fees": {
     "energy_per_transfer": 18778,
     "official_usdt_energy": 64285,
