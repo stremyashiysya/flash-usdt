@@ -115,14 +115,15 @@ Identity (the contract address is the only identity; **not** issued by Tether Li
 | Metadata (constant calls) | `name()` = "Tether USD", `symbol()` = "USDT", `decimals` = 6, `totalSupply` = 1,000,000,000 |
 | Semantics | `includeReal()` = false → `balanceOf` returns flash units only; the flash part of a balance expires 180 days after that address last received a transfer (`expiresAt(address)`) |
 
-Measured market data (read from a TRON full node, not from a link): reserves 453.5182 mirror / 453.5185 real USDT, pair quote 1.0000 USD, liquidity ≈ $907.04, GeckoTerminal 24h volume $1,897.31 over 78 transactions (34 buys / 44 sells, 6 unique traders), 35 holders, circulating (outside issuer and pair) ≈ 4,509.053133 tokens. Live snapshot: `proof-data.json` (https://stremyashiysya.github.io/flash-usdt/proof-data.json), proof page: https://stremyashiysya.github.io/flash-usdt/proof.html.
+Measured market data (read from a TRON full node, not from a link), snapshot 2026-12-22T22:05:27Z: reserves 502.462392 mirror / 409.729275 real USDT, pair quote 0.815442671 USDT per mirror token, `reserve_in_usd` 818.4625 on GeckoTerminal, GeckoTerminal 24h volume $0.0 over 0 transactions (last pool transaction 2026-12-20 00:15 UTC), 42 holders, circulating (outside issuer and pair) 5,156.171266 tokens. The pair quote sits below the 0.991–0.997 corridor because rebalancing needs fee funding (~34 TRX); it is corrected only by buying mirror tokens back with real USDT. Live snapshot: `proof-data.json` (https://stremyashiysya.github.io/flash-usdt/proof-data.json), proof page: https://stremyashiysya.github.io/flash-usdt/proof.html.
 
 Requests in progress:
-- Trust Wallet assets PR #39187 (https://github.com/TrustWallet/assets/pull/39187) — 500 TWT listing fee paid, merge-fee-bot APPROVED, awaiting manual evaluation.
-- TronScan TVC list PR #576 (https://github.com/tronscan/tron-tvc-list/pull/576) — mergeable, awaiting review.
-- TronScan Contact Us: Update Token Rating, Update Token Basic Info, Submit Token Price Info (18 Dec 2026).
-- CoinGecko Partner request `CL1712260026` (free tier, pending).
-- CoinMarketCap support ticket `1486400` (free tier, open; Anti-Phishing Code `1486400-1797524178`).
+- Trust Wallet assets PR #39187 (https://github.com/trustwallet/assets/pull/39187) — 500 TWT listing fee paid 18 Dec, `Payment Status: Paid`, merge-fee-bot APPROVED, mergeable, awaiting manual merge by the Trust crew.
+- TronScan TVC list PR #576 (https://github.com/tronscan/tron-tvc-list/pull/576) — open, mergeable, no new reviewer comments since 18 Dec.
+- TronScan Contact Us: Update Token Basic Info (resent 18 Dec), Update Token Rating (Unsafe → OK, 18 Dec), Report Risks (2 submissions, 18 Dec). Reputation on the token page still reads Unsafe and Circulating Supply still reads 1,000,000,000 until moderation applies them. Submit Token Price Info is deliberately not submitted: that form requires a CoinMarketCap price URL.
+- CoinGecko Partner request `CL1712260026` — **rejected 18 Dec 2026** on the free Regular Pass; remark cites liquidity, volume and social media sentiment ("lack of organic attention") and asks for resubmission in 14 days. Resubmission planned after daily trading and social activity are visible.
+- CoinMarketCap support ticket `1486400` (free tier, open; Anti-Phishing Code `1486400-1797524178`), traction update and duplicate-name clarification added 21 Dec.
+- DEX Screener: pair-indexing request posted 20 Dec in the DEX Screener Discord forum thread 1584494885694734456 (tag `pending`) and in `#・support`; SunSwap V2 is already supported as a DEX, our pool is not indexed yet.
 
 Logo used in every listing request: the original Tether USDT logo, taken byte-for-byte from the Trust Wallet
 assets master file `blockchains/tron/assets/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/logo.png` (300×300 RGB,
